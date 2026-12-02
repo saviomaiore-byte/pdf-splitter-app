@@ -1,0 +1,11 @@
+.venv/
+.worktrees/
+__pycache__/
+*.pyc
+work/
+backups/
+.superpowers/
+contatos/
+
+# Cadastro real de vendedores (dados internos)
+app/vendedores.json

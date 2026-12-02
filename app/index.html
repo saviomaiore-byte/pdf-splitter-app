@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Splitter</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%22.8%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2300af79%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23005b40%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22p%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e5e9e7%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22s%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22180%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%225%22%20stdDeviation%3D%224%22%20flood-opacity%3D%22.23%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2246%22%20fill%3D%22url(%23g)%22%2F%3E%3Cg%20filter%3D%22url(%23s)%22%3E%3Cpath%20d%3D%22M58%2028h111l51%2049v107a17%2017%200%200%201-17%2017H58a17%2017%200%200%201-17-17V45a17%2017%200%200%201%2017-17%22%20fill%3D%22url(%23p)%22%2F%3E%3Cpath%20d%3D%22M169%2028v38q0%2011%2011%2011h40%22%20fill%3D%22%23d3e0db%22%2F%3E%3Cpath%20d%3D%22M132%2031v142%22%20stroke%3D%22%23087448%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%228%2012%22%2F%3E%3Cpath%20d%3D%22M62%20120h51m38%200h47m-136%2020h51m38%200h47m-136%2020h42m54%200h40%22%20stroke%3D%22%23aeb5b6%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%2256%22%20width%3D%2296%22%20height%3D%2250%22%20rx%3D%2210%22%20fill%3D%22%23e32025%22%2F%3E%3Ctext%20x%3D%2273%22%20y%3D%2294%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EPDF%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23087347%22%20stroke%3D%22white%22%20stroke-width%3D%226%22%20stroke-linejoin%3D%22round%22%20filter%3D%22url(%23s)%22%3E%3Cpath%20d%3D%22M120%20184c-15-23-20-43-11-48%208-4%2018%2017%2029%2037l20%2028-13%2010z%22%2F%3E%3Cpath%20d%3D%22M141%20184c15-23%2020-43%2011-48-8-4-18%2017-29%2037l-20%2028%2013%2010z%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22208%22%20r%3D%2220%22%2F%3E%3Ccircle%20cx%3D%22152%22%20cy%3D%22208%22%20r%3D%2220%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22white%22%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22208%22%20r%3D%2210%22%2F%3E%3Ccircle%20cx%3D%22152%22%20cy%3D%22208%22%20r%3D%2210%22%2F%3E%3Ccircle%20cx%3D%22131%22%20cy%3D%22181%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+    <meta name="theme-color" content="#168351">
+
+    <style>
+:root{--ink:#233c31;--ink-soft:#718078;--line:#e3ebe6;--green:#168351;--green-dark:#10663e;--surface:#f5faf7}
+*{box-sizing:border-box}html,body{min-height:100%}body{margin:0;background:#f7f9f8;color:var(--ink);font-family:Manrope,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.page{width:min(1040px,calc(100% - 48px));margin:auto;padding:42px 0 32px}.brand{display:flex;align-items:center;gap:16px;padding:0 0 30px;border-bottom:1px solid var(--line)}.brand-logo{width:58px;height:58px;filter:drop-shadow(0 5px 8px #16835118)}h1{font-size:27px;letter-spacing:-1px;margin:0 0 4px;font-weight:750}.brand p{margin:0;font-size:13px;color:var(--ink-soft)}.brand-badge{margin-left:auto;padding:7px 12px;border:1px solid #dcebe2;border-radius:20px;color:var(--green);background:#eef7f1;font-size:11px;font-weight:700}
+.intro{text-align:center;margin:38px 0 26px}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:750;color:var(--green);margin-bottom:12px}.intro h2{font-size:32px;letter-spacing:-1.1px;margin:0 0 12px;line-height:1.25}.intro h2 span{color:var(--green)}.sub{font-size:14px;line-height:1.8;color:var(--ink-soft);margin:0 auto;max-width:540px}.steps{display:flex;justify-content:center;gap:26px;list-style:none;padding:0;margin:23px 0 0;color:#718078;font-size:11px}.steps li{display:flex;align-items:center;gap:7px}.steps b{display:grid;place-items:center;width:21px;height:21px;border:1px solid #dce8e0;border-radius:50%;background:white;color:var(--green);font-size:10px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 8px 30px #203e2c06}.upload-heading{font-size:14px;font-weight:700;margin:0 0 18px}.upload-heading span{font-size:11px;font-weight:500;color:var(--ink-soft);float:right;padding-top:2px}.module-nav{margin:0 0 24px}.module-link{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:9px 16px 9px 10px;border:1px solid #005c41;border-radius:14px;background:linear-gradient(115deg,#00854d,#005c41);box-shadow:0 7px 18px #005c412a;color:#fff;font-size:15px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}.module-link:hover{transform:translateY(-2px);box-shadow:0 11px 22px #005c4136;background:linear-gradient(115deg,#007745,#004e38)}.module-link:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #005c41}.module-icon{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:#ffffff24}.module-icon svg{width:19px;height:19px}.module-arrow{font-size:20px;font-weight:400;line-height:1;margin-left:5px}
+.dropzone{width:100%;display:block;border:1.5px dashed #9fcfb3;border-radius:12px;padding:28px 20px;text-align:center;background:#f6fbf8;cursor:pointer;transition:background .2s,border-color .2s}.dropzone:hover,.dropzone.drag{background:#eaf7ef;border-color:var(--green)}.dropzone-icon{width:48px;height:48px;border-radius:13px;background:#e5f3eb;color:var(--green);display:grid;place-items:center;margin:0 auto 13px}.dropzone-icon svg{width:25px;height:25px}.primary{font-size:14px;font-weight:600;color:var(--ink)}.primary em{font-style:normal;color:var(--green);text-decoration:underline;text-underline-offset:3px}.secondary{font-size:11px;color:var(--ink-soft);margin-top:8px}.dropzone input{display:none}
+.file-list{text-align:left;margin:16px 0}.empty-state{text-align:center;font-size:11px;color:#7c8981;padding:3px}.file-row{display:flex;align-items:center;gap:13px;padding:13px;background:var(--surface);border:1px solid var(--line);border-radius:9px}.file-icon{flex-shrink:0}.file-icon path{stroke:var(--green)}.file-meta{flex:1;min-width:0}.file-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.file-sub{font-size:11px;color:var(--ink-soft);margin-top:4px}.btn-icon{border:0;background:transparent;color:#79877e;padding:8px}.btn-icon:hover{color:#af3434;background:#fceeee}
+.acoes{display:flex;justify-content:flex-end;gap:10px;padding-top:18px;border-top:1px solid var(--line)}button{font-family:inherit;font-size:12px;font-weight:700;padding:12px 22px;border:1px solid transparent;border-radius:8px;cursor:pointer;transition:background .2s,box-shadow .2s}button:focus-visible{outline:3px solid #78bf95;outline-offset:4px}button:disabled{cursor:not-allowed}#analisar{background:#fff;color:var(--green);border-color:#b9d6c5}#analisar:hover:not(:disabled){background:#f0f8f3}#gerar{background:var(--green);color:white}#gerar:hover:not(:disabled){background:var(--green-dark);box-shadow:0 4px 12px #16835124}#analisar:disabled{color:#84988c;border-color:#e1e9e4;background:#f8faf9}#gerar:disabled{background:#e4eee8;color:#799383}#gerar.gerando{background:var(--green);color:white;cursor:wait}#gerar.destaque-gerar{animation:destaque .8s ease}@keyframes destaque{50%{box-shadow:0 0 0 5px #16835122}}
+#resultado:not(:empty){margin-top:28px}.resultado-card{border-top:1px solid var(--line);padding-top:25px}.resultado-titulo{font-size:18px;font-weight:700}.resultado-identificacao{margin-top:10px}.periodo-detectado{display:inline-flex;align-items:center;gap:8px;font-size:11px;color:#64786b;background:var(--surface);border:1px solid var(--line);padding:8px 10px;border-radius:6px}.periodo-detectado strong{color:var(--green)}.periodo-detectado:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}.resumo{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}.resumo-item{padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink-soft);font-size:11px}.resumo-item strong{display:block;font-size:27px;color:var(--green);margin-bottom:5px;line-height:1.2}
+.paginas-verificacao{margin:16px 0;border:1px solid #d9e9df;border-radius:9px;background:#f4faf6}.paginas-verificacao-topo{display:flex;align-items:flex-start;gap:10px;padding:14px}.paginas-verificacao-icone{display:grid;place-items:center;width:23px;height:23px;flex:0 0 23px;border-radius:50%;background:#e0f1e7;color:var(--green);font-size:12px;font-weight:700}.ok .paginas-verificacao-icone:before{content:"✓"}.paginas-verificacao-titulo{font-size:12px;font-weight:700;margin-bottom:4px}.paginas-verificacao-texto{font-size:11px;line-height:1.6;color:#64786b}.paginas-verificacao.alerta{background:#fffbef;border-color:#eee0b1}.alerta .paginas-verificacao-icone{color:#926612;background:#faedc6}.alerta .paginas-verificacao-icone:before{content:"!"}.paginas-sem-vendedor-lista{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 14px 47px}.pagina-sem-vendedor{padding:5px 8px;font-size:11px;border:1px solid #e8d59f;border-radius:5px;background:white;color:#826012}.pagina-sem-vendedor:before{content:"p. ";color:#96793b}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);font-size:11px}th{background:#f5f8f6;text-transform:uppercase;font-size:9px;letter-spacing:.07em;color:#718078}td{color:var(--ink)}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f8fbf9}tbody td:first-child{color:#86948c;text-align:center}tbody td:nth-child(2),tbody td:nth-child(4){font-weight:600;white-space:nowrap}tbody td:nth-child(3){min-width:260px}tbody td:nth-child(5){text-align:center}.status{display:inline-flex;padding:5px 9px;border-radius:20px;background:#e7f5ec;color:#147443;font-size:9px;font-weight:750;white-space:nowrap}.status.atencao{background:#fff0c7;color:#885e0b}.mensagem{text-align:center;padding:24px;color:var(--ink-soft);font-size:13px}.erro{text-align:center;padding:18px;color:#af3434;background:#fff3f2;border-radius:8px;font-size:13px}.spinner-gerar{width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:8px;border:2px solid #ffffff50;border-top-color:white;border-radius:50%;animation:girarSpinner .7s linear infinite}@keyframes girarSpinner{to{transform:rotate(360deg)}}.footer{text-align:center;color:#8b978f;font-size:10px;margin:22px 0 0}
+@media(min-width:1000px){.card{padding:32px}.dropzone{padding:34px 20px}}@media(max-width:700px){.page{width:calc(100% - 28px);padding-top:24px}.brand{gap:12px;padding-bottom:22px}.brand-logo{width:48px;height:48px}h1{font-size:23px}.brand p{font-size:11px}.brand-badge{display:none}.intro{margin:28px 0 22px}.intro h2{font-size:27px}.sub{font-size:12px}.card{padding:19px;border-radius:14px}.steps{gap:15px;font-size:10px}.upload-heading span{display:none}.primary{font-size:12px}.acoes button{flex:1;padding:12px 10px}.paginas-sem-vendedor-lista{padding-left:14px}.periodo-detectado{flex-wrap:wrap;line-height:1.5}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Reference layout: spacious brand header, green waves and white upload card. */
+:root{--ink:#26343b;--ink-soft:#66727e;--green:#007744;--green-dark:#005c41}
+body{background:#f6f8f9;font-family:"Segoe UI",Arial,sans-serif}
+body:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:430px;background:#fff url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201536%20430%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%20120C170%20145%20270%20250%20460%20265S705%20236%20928%20278s400%2014%20608-145v297H0z%22%20fill%3D%22%23e4f5ec%22%2F%3E%3Cpath%20d%3D%22M0%20218c160-18%20250%2051%20474%2074s335-28%20580%200%20365-43%20482-89v227H0z%22%20fill%3D%22%23bce7d2%22%2F%3E%3Cpath%20d%3D%22M0%20224c194-7%20305%2089%20524%2070s315-3%20503%2014%20328-19%20509-86v208H0z%22%20fill%3D%22%2398d9b9%22%20opacity%3D%22.32%22%2F%3E%3C%2Fsvg%3E") center bottom/100% 100% no-repeat}
+.page{width:min(1320px,calc(100% - 80px));padding:54px 0 30px}
+.brand{justify-content:center;gap:38px;padding:0 0 44px;border:0;min-height:266px}
+.brand-logo{width:220px;height:220px;filter:none;flex-shrink:0}
+h1{font-family:"Segoe UI",Arial,sans-serif;font-size:clamp(52px,6.9vw,100px);font-weight:800;letter-spacing:-4px;line-height:1.15;color:#00543b;margin:0 0 4px}
+.brand p{font-size:clamp(18px,2.15vw,30px);font-weight:500;color:#64717c;letter-spacing:-.4px}
+.card{border:0;border-radius:25px;padding:30px 35px 32px;box-shadow:0 14px 35px #253b4610;background:white}
+.upload-heading{display:flex;align-items:center;gap:25px;margin:0 0 30px;padding:0 16px}
+.upload-heading>svg{width:32px;height:42px;color:#07583f;flex-shrink:0}
+.upload-heading h2{font-size:25px;letter-spacing:-.6px;margin:0 0 3px;color:#121c23;font-weight:700}
+.upload-heading p{font-size:19px;color:#65717e;font-weight:400;margin:0;line-height:1.5}
+.dropzone{border:1.5px dashed #cdd6dc;border-radius:20px;background:#fff;padding:28px 20px 27px;font-weight:400}
+.dropzone:hover,.dropzone.drag{background:#f6fcf8;border-color:#72b896}
+.dropzone-icon{width:76px;height:76px;border-radius:50%;background:#e3f5ec;margin:0 auto 12px;color:#087247}
+.dropzone-icon svg{width:39px;height:39px;stroke-width:2.1}
+.primary{font-size:21px;font-weight:600}.upload-or{font-size:18px;color:#66727e;margin:6px 0 10px}
+.select-file{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-width:282px;padding:12px 26px;border-radius:12px;color:white;background:linear-gradient(120deg,#008a3e,#005e44);font-size:19px;font-weight:600;box-shadow:inset 0 1px 2px #ffffff20}
+.select-file svg{width:25px;height:25px}.secondary{font-size:15px;margin-top:11px;color:#66727e}
+.file-list{margin:18px 0}.file-list:has(.empty-state){display:none}.acoes{margin-top:20px}.card:has(#emptyState) .acoes{display:none}.footer{display:none}
+.file-name{font-size:14px}.file-sub{font-size:12px}.acoes button{font-size:14px;padding:13px 25px}.resultado-titulo{font-size:21px}.resumo-item{font-size:13px}.paginas-verificacao-titulo{font-size:13px}.paginas-verificacao-texto{font-size:12px}th{font-size:10px}td{font-size:12px}
+@media(max-width:900px){.page{width:calc(100% - 40px);padding-top:40px}.brand{gap:25px;min-height:220px;padding-bottom:35px}.brand-logo{width:155px;height:155px}h1{font-size:62px;letter-spacing:-2.5px}.brand p{font-size:19px}.card{padding:27px}.upload-heading{padding:0;gap:18px}.upload-heading h2{font-size:23px}.upload-heading p{font-size:16px}body:before{height:350px}}
+@media(max-width:600px){.page{width:calc(100% - 28px);padding-top:28px}.brand{gap:15px;min-height:145px;padding-bottom:28px}.brand-logo{width:88px;height:88px}h1{font-size:38px;letter-spacing:-1.5px}.brand p{font-size:13px;max-width:225px;letter-spacing:0;line-height:1.5}.card{padding:23px 18px;border-radius:20px}.upload-heading{gap:14px;margin-bottom:23px;align-items:flex-start}.upload-heading>svg{width:25px;height:33px;margin-top:4px}.upload-heading h2{font-size:21px}.upload-heading p{font-size:14px}.dropzone{padding:27px 12px;border-radius:15px}.dropzone-icon{width:65px;height:65px}.dropzone-icon svg{width:33px;height:33px}.primary{font-size:16px;line-height:1.5}.upload-or{font-size:15px}.select-file{min-width:0;width:min(100%,260px);font-size:16px;padding:12px 15px;gap:10px}.secondary{font-size:12px}body:before{height:275px}.acoes button{font-size:12px;padding:12px}.resumo-item{font-size:11px}th{font-size:9px}td{font-size:11px}}
+@media(max-width:360px){h1{font-size:32px}.brand-logo{width:75px;height:75px}.brand{gap:12px}.brand p{font-size:12px}}
+
+</style>
+</head>
+<body>
+
+    <main class="page"><header class="brand"><img class="brand-logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%22.8%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2300af79%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23005b40%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22p%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e5e9e7%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22s%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22180%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%225%22%20stdDeviation%3D%224%22%20flood-opacity%3D%22.23%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2246%22%20fill%3D%22url(%23g)%22%2F%3E%3Cg%20filter%3D%22url(%23s)%22%3E%3Cpath%20d%3D%22M58%2028h111l51%2049v107a17%2017%200%200%201-17%2017H58a17%2017%200%200%201-17-17V45a17%2017%200%200%201%2017-17%22%20fill%3D%22url(%23p)%22%2F%3E%3Cpath%20d%3D%22M169%2028v38q0%2011%2011%2011h40%22%20fill%3D%22%23d3e0db%22%2F%3E%3Cpath%20d%3D%22M132%2031v142%22%20stroke%3D%22%23087448%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%228%2012%22%2F%3E%3Cpath%20d%3D%22M62%20120h51m38%200h47m-136%2020h51m38%200h47m-136%2020h42m54%200h40%22%20stroke%3D%22%23aeb5b6%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%2256%22%20width%3D%2296%22%20height%3D%2250%22%20rx%3D%2210%22%20fill%3D%22%23e32025%22%2F%3E%3Ctext%20x%3D%2273%22%20y%3D%2294%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EPDF%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23087347%22%20stroke%3D%22white%22%20stroke-width%3D%226%22%20stroke-linejoin%3D%22round%22%20filter%3D%22url(%23s)%22%3E%3Cpath%20d%3D%22M120%20184c-15-23-20-43-11-48%208-4%2018%2017%2029%2037l20%2028-13%2010z%22%2F%3E%3Cpath%20d%3D%22M141%20184c15-23%2020-43%2011-48-8-4-18%2017-29%2037l-20%2028%2013%2010z%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22208%22%20r%3D%2220%22%2F%3E%3Ccircle%20cx%3D%22152%22%20cy%3D%22208%22%20r%3D%2220%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22white%22%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22208%22%20r%3D%2210%22%2F%3E%3Ccircle%20cx%3D%22152%22%20cy%3D%22208%22%20r%3D%2210%22%2F%3E%3Ccircle%20cx%3D%22131%22%20cy%3D%22181%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="Logo PDF com documento dividido e tesoura" width="220" height="220"><div><h1>PDF Splitter</h1><p>Desmembramento de PDFs por vendedor</p></div></header>
+        <nav class="module-nav" aria-label="Módulos"><a class="module-link" href="/static/emails.html?v=20261020-4"><span class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></span><span>Preparar e-mails dos representantes</span><span class="module-arrow" aria-hidden="true">→</span></a></nav>        <div class="card">
+
+            <div class="upload-heading"><svg viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 2h16l9 9v27H4zM20 2v10h9M9 18h15M9 24h15M9 30h15"/></svg><div><h2>Selecionar PDF</h2><p>Escolha o arquivo PDF para desmembrar por vendedor</p></div></div>
+
+            <button type="button" class="dropzone" id="dropzone" aria-label="Selecionar arquivo PDF">
+                <div class="dropzone-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg></div>
+                <div class="primary">Arraste e solte o arquivo PDF aqui</div><div class="upload-or">ou</div><span class="select-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11H2z"/></svg>Selecionar arquivo</span><div class="secondary">Apenas arquivos PDF são aceitos</div>
+            </button>
+            <input type="file" id="arquivo" accept="application/pdf" hidden>
+
+            <div class="file-list" id="fileList">
+                <div class="empty-state" id="emptyState">Nenhum arquivo enviado ainda.</div>
+            </div>
+
+            <div class="acoes">
+                <button id="analisar" disabled>Analisar PDF</button>
+                <button id="gerar" disabled>Gerar PDFs</button>
+            </div>
+
+            <div id="resultado" aria-live="polite"></div>
+
+        </div>
+    <p class="footer">PDF Splitter · Organização em cada página.</p></main>
+
+    <script src="/static/pdf-lib.min.js"></script>
+    <script src="/static/jszip.min.js"></script>
+    <script src="/static/splitter.js"></script>
+    <script>
+        const arquivo = document.getElementById("arquivo");
+        const dropzone = document.getElementById("dropzone");
+        const fileList = document.getElementById("fileList");
+        const emptyState = document.getElementById("emptyState");
+        const botao = document.getElementById("analisar");
+        const botaoGerar = document.getElementById("gerar");
+        const resultado = document.getElementById("resultado");
+
+        let arquivoSelecionado = null;
+        let sessaoAnalise = null;
+        let ocupado = false;
+        const escapar = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[char]));
+
+        /* Formata o tamanho do arquivo em B / KB / MB */
+        function formatSize(bytes) {
+            if (bytes < 1024) return bytes + " B";
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + " KB";
+            return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+        }
+
+        /* Mostra o arquivo selecionado na lista */
+        function mostrarArquivo(file) {
+            if (ocupado) return;
+            sessaoAnalise = null;
+            arquivoSelecionado = file;
+
+            fileList.innerHTML = `
+                <div class="file-row">
+                    <svg class="file-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M4.5 2H11.5L15.5 6V17.5C15.5 17.7761 15.2761 18 15 18H5C4.72386 18 4.5 17.7761 4.5 17.5V2Z" stroke="#DCDFE5" stroke-width="1.2" />
+                        <path d="M11.5 2V6H15.5" stroke="#DCDFE5" stroke-width="1.2" />
+                    </svg>
+                    <div class="file-meta">
+                        <div class="file-name">${escapar(file.name)}</div>
+                        <div class="file-sub">PDF • ${formatSize(file.size)}</div>
+                    </div>
+                    <button class="btn-icon" id="removerArquivo" aria-label="Remover arquivo" title="Remover arquivo">✕</button>
+                </div>
+            `;
+
+            document.getElementById("removerArquivo").addEventListener("click", removerArquivo);
+
+            botao.disabled = false;
+            botaoGerar.disabled = true;
+            resultado.innerHTML = "";
+        }
+
+        /* Remove o arquivo selecionado e volta ao estado inicial */
+        function removerArquivo() {
+            if (ocupado) return;
+            sessaoAnalise = null;
+            arquivoSelecionado = null;
+            fileList.innerHTML = "";
+            fileList.appendChild(emptyState);
+            botao.disabled = true;
+            botaoGerar.disabled = true;
+            resultado.innerHTML = "";
+            arquivo.value = "";
+        }
+
+        arquivo.addEventListener("change", () => {
+            const file = arquivo.files[0];
+            if (!file) return;
+
+            if (file.type !== "application/pdf") {
+                alert("Selecione um arquivo PDF.");
+                arquivo.value = "";
+                return;
+            }
+
+            mostrarArquivo(file);
+        });
+
+        dropzone.addEventListener("click", () => arquivo.click());
+
+        ["dragenter", "dragover"].forEach(evento => {
+            dropzone.addEventListener(evento, e => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzone.classList.add("drag");
+            });
+        });
+
+        ["dragleave", "drop"].forEach(evento => {
+            dropzone.addEventListener(evento, e => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzone.classList.remove("drag");
+            });
+        });
+
+        dropzone.addEventListener("drop", e => {
+            const arquivos = Array.from(e.dataTransfer.files);
+            const pdf = arquivos.find(file => file.type === "application/pdf");
+
+            if (!pdf) {
+                alert("Arraste um arquivo PDF.");
+                return;
+            }
+
+            mostrarArquivo(pdf);
+        });
+
+        /* Monta o bloco de verificação de páginas sem vendedor identificado */
+        function montarBlocoVerificacao(paginasSemVendedor) {
+            if (paginasSemVendedor.length === 0) {
+                return `
+                    <div class="paginas-verificacao ok">
+                        <div class="paginas-verificacao-topo">
+                            <div class="paginas-verificacao-icone"></div>
+                            <div class="paginas-verificacao-conteudo">
+                                <div class="paginas-verificacao-titulo">Nenhuma página pendente</div>
+                                <div class="paginas-verificacao-texto">Todas as páginas analisadas possuem referência de vendedor no fluxo identificado.</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="paginas-verificacao alerta">
+                    <div class="paginas-verificacao-topo">
+                        <div class="paginas-verificacao-icone"></div>
+                        <div class="paginas-verificacao-conteudo">
+                            <div class="paginas-verificacao-titulo">${paginasSemVendedor.length} página${paginasSemVendedor.length === 1 ? "" : "s"} com identificação ausente ou ambígua</div>
+                            <div class="paginas-verificacao-texto">A geração fica bloqueada até estas páginas terem um vendedor seguro.</div>
+                        </div>
+                    </div>
+                    <div class="paginas-sem-vendedor-lista">
+                        ${paginasSemVendedor.map(pagina => `<span class="pagina-sem-vendedor">${pagina}</span>`).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        /* Monta uma linha da tabela de vendedores */
+        function montarLinhaVendedor(vendedor, indice) {
+            const quantidade = vendedor.fim - vendedor.inicio + 1;
+            const status = vendedor.status || "OK";
+            const classeStatus = status === "ATENÇÃO" ? "status atencao" : "status";
+
+            return `
+                <tr>
+                    <td>${indice + 1}</td>
+                    <td>${vendedor.codigo}</td>
+                    <td>${escapar(vendedor.nome)}</td>
+                    <td>${vendedor.inicio}-${vendedor.fim}</td>
+                    <td>${quantidade}</td>
+                    <td><span class="${classeStatus}">${status}</span></td>
+                </tr>
+            `;
+        }
+
+        /* =========================
+           ANALISAR PDF
+        ========================= */
+
+        botao.addEventListener("click", async () => {
+            if (!arquivoSelecionado) return;
+
+            ocupado = true;
+            arquivo.disabled = true;
+            sessaoAnalise = null;
+            botao.disabled = true;
+            botao.textContent = "Analisando...";
+            botaoGerar.disabled = true;
+            resultado.innerHTML = `<div class="mensagem">Lendo e analisando o PDF...</div>`;
+
+            try {
+                sessaoAnalise = await PDFSplitter.analyze(arquivoSelecionado, mensagem => { resultado.textContent = mensagem; });
+                const resultadoApi = sessaoAnalise.analysis;
+
+                const paginasSemVendedor = Array.isArray(resultadoApi.paginas_sem_vendedor) ? resultadoApi.paginas_sem_vendedor : [];
+                const linhas = resultadoApi.vendedores.map(montarLinhaVendedor).join("");
+
+                resultado.innerHTML = `
+                    <div class="resultado-card">
+                        <div class="resultado-topo">
+                            <div>
+                                <div class="resultado-titulo">Resultado da análise</div>
+                                <div class="resultado-identificacao">
+                                    <div class="periodo-detectado">Período detectado <strong>${resultadoApi.periodo || "Não identificado"}</strong></div>
+                                </div>
+                            </div>
+
+                            <div class="resumo">
+                                <div class="resumo-item"><strong>${resultadoApi.total_vendedores}</strong>Vendedores encontrados</div>
+                                <div class="resumo-item"><strong>${resultadoApi.total_paginas}</strong>Páginas analisadas</div>
+                            </div>
+                        </div>
+
+                        ${montarBlocoVerificacao(paginasSemVendedor)}
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Código</th>
+                                        <th>Vendedor</th>
+                                        <th>Páginas</th>
+                                        <th>Quantidade</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${linhas}</tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+
+                // Páginas incertas não podem ser atribuídas silenciosamente.
+                botaoGerar.disabled = paginasSemVendedor.length > 0 || !resultadoApi.vendedores.length;
+                botaoGerar.classList.remove("destaque-gerar");
+                void botaoGerar.offsetWidth;
+                botaoGerar.classList.add("destaque-gerar");
+                setTimeout(() => botaoGerar.classList.remove("destaque-gerar"), 900);
+
+            } catch (erro) {
+                resultado.innerHTML = `<div class="erro">${escapar(erro.message)}</div>`;
+            } finally {
+                ocupado = false;
+                arquivo.disabled = false;
+                botao.disabled = false;
+                botao.textContent = "Analisar PDF";
+            }
+        });
+
+        /* =========================
+           GERAR PDFs
+        ========================= */
+
+        botaoGerar.addEventListener("click", async () => {
+            if (!sessaoAnalise || ocupado) return;
+
+            ocupado = true;
+            arquivo.disabled = true;
+            botao.disabled = true;
+            botaoGerar.disabled = true;
+            botaoGerar.classList.add("gerando");
+            botaoGerar.innerHTML = `<span class="spinner-gerar" aria-hidden="true"></span>Gerando PDFs...`;
+            botaoGerar.setAttribute("aria-busy", "true");
+
+            try {
+                const blob = await PDFSplitter.generate(sessaoAnalise, mensagem => { botaoGerar.textContent = mensagem; });
+                const url = window.URL.createObjectURL(blob);
+
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = arquivoSelecionado.name.replace(/\.pdf$/i, ".zip");
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+
+                setTimeout(() => window.URL.revokeObjectURL(url), 10000);
+
+            } catch (erro) {
+                alert(erro.message);
+            } finally {
+                ocupado = false;
+                arquivo.disabled = false;
+                botao.disabled = false;
+                botaoGerar.disabled = false;
+                botaoGerar.classList.remove("gerando");
+                botaoGerar.removeAttribute("aria-busy");
+                botaoGerar.textContent = "Gerar PDFs";
+            }
+        });
+    </script>
+
+</body>
+</html>

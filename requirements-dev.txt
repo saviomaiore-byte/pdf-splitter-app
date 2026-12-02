@@ -1,0 +1,2 @@
+# Required by starlette.testclient.TestClient (starlette>=1.6.0) for running the test suite.
+httpx2==2.16.0

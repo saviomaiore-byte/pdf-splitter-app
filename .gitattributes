@@ -1,0 +1,8 @@
+deploy/servidor/* text eol=lf
+*.sh text eol=lf
+
+# Bibliotecas de terceiros e HTML com CSS/SVG embutidos não entram na barra de linguagens
+app/static/*.min.js linguist-vendored
+app/index.html linguist-generated
+app/static/emails.html linguist-generated
+app/static/email.css linguist-generated
